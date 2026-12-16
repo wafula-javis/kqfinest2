@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KQ Finest | East African & International Travel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'savanna-sand': '#FAF7F2', 'savanna-parchment': '#F2ECE1',
+                        'acacia-espresso': '#1E1915', 'acacia-green': '#2E5A36',
+                        'ochre': '#D97724', 'bark': '#292420', 'clay': '#6E6359', 'sand': '#E5DEC9',
+                    },
+                    fontFamily: { 'heading': ['"Plus Jakarta Sans"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="bg-savanna-sand text-bark font-body" x-data="{ 
+    currency: 'KES', residency: 'resident', walletBalance: 25000, savingsGoal: 80000, topUpAmount: 0,
+    showWalletModal: false, showVoucherModal: false, showBookingModal: false, showQuoteModal: false,
+    selectedTour: null,
+    toggleCurrency() {
+        this.currency = this.currency === 'KES' ? 'USD' : 'KES';
+        this.residency = this.residency === 'resident' ? 'non-resident' : 'resident';
+    },
+    openBooking(tour) { this.selectedTour = tour; this.showBookingModal = true; }
+}">
+
+    <!-- Navigation -->
+    <nav class="bg-acacia-espresso text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="compass" class="text-ochre w-8 h-8"></i>
+                    <span class="font-heading font-bold text-2xl tracking-tight">KQ Finest</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8 font-medium text-sm">
+                    <a href="/" class="hover:text-ochre transition">Home</a>
+                    <a href="/tours/" class="hover:text-ochre transition">Tours</a>
+                    <a href="/hotels/" class="hover:text-ochre transition">Hotels</a>
+                    <a href="#" @click.prevent="showWalletModal = true" class="hover:text-ochre transition">Travel Wallet</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button @click="toggleCurrency()" class="flex items-center gap-2 bg-sand/20 hover:bg-sand/30 px-4 py-2 rounded-full text-sm font-bold transition border border-sand/30">
+                        <span x-text="currency === 'KES' ? '🇰🇪 KES' : '🌍 USD'"></span>
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    </button>
+                    <button class="bg-acacia-green hover:bg-acacia-green/90 text-white px-5 py-2 rounded-full text-sm font-bold transition">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <!-- Footer -->
+    <footer class="bg-acacia-espresso text-sand pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+            <div>
+                <div class="flex items-center gap-2 mb-4"><i data-lucide="compass" class="text-ochre w-6 h-6"></i><span class="font-heading font-bold text-xl text-white">KQ Finest</span></div>
+                <p class="text-sm text-clay mb-4">Curated East African safaris and global getaways shaped around how you travel.</p>
+                <p class="text-sm">📞 +254 702 716 721</p>
+                <p class="text-sm">✉️ hello@kqfinest.co.ke</p>
+            </div>
+            <div><h4 class="font-heading font-bold text-white mb-4">Explore</h4><ul class="space-y-2 text-sm text-clay"><li><a href="#" class="hover:text-ochre">Tours</a></li><li><a href="#" class="hover:text-ochre">Hotels</a></li><li><a href="#" class="hover:text-ochre">Destinations</a></li><li><a href="#" class="hover:text-ochre">Gift Vouchers</a></li></ul></div>
+            <div><h4 class="font-heading font-bold text-white mb-4">My Account</h4><ul class="space-y-2 text-sm text-clay"><li><a href="#" class="hover:text-ochre">Dashboard</a></li><li><a href="#" class="hover:text-ochre">Booking History</a></li><li><a href="#" @click.prevent="showWalletModal = true" class="hover:text-ochre">My Wallet</a></li></ul></div>
+            <div><h4 class="font-heading font-bold text-white mb-4">Company</h4><ul class="space-y-2 text-sm text-clay"><li><a href="#" class="hover:text-ochre">About Us</a></li><li><a href="#" class="hover:text-ochre">Partner with Us</a></li><li><a href="#" class="hover:text-ochre">Careers</a></li></ul></div>
+            <div><h4 class="font-heading font-bold text-white mb-4">Support</h4><ul class="space-y-2 text-sm text-clay"><li><a href="#" class="hover:text-ochre">Contact Us</a></li><li><a href="#" class="hover:text-ochre">Privacy Policy</a></li><li><a href="#" class="hover:text-ochre">Terms & Conditions</a></li></ul></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 pt-8 text-center text-sm text-clay">
+            &copy; 2026 KQ Finest. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/254702716721" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-40 flex items-center gap-2 group">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="font-bold hidden sm:inline group-hover:inline">Chat with us</span>
+    </a>
+
+    <!-- Modals (Simplified for brevity, include in base or home) -->
+    {% include 'partials/wallet_modal.html' %}
+    {% include 'partials/booking_modal.html' %}
+    {% include 'partials/quote_modal.html' %}
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

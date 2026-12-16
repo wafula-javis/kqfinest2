@@ -1,0 +1,48 @@
+<div x-show="showQuoteModal" x-cloak class="fixed inset-0 z-[60] flex items-center justify-center bg-acacia-espresso/80 backdrop-blur-sm p-4" x-transition.opacity>
+    <div class="bg-white rounded-2xl p-8 max-w-lg w-full relative shadow-2xl" @click.away="showQuoteModal = false">
+        <button @click="showQuoteModal = false" class="absolute top-4 right-4 text-clay hover:text-bark"><i data-lucide="x"></i></button>
+        <h3 class="font-heading text-2xl font-bold text-acacia-espresso mb-2">Request a Custom Quote</h3>
+        <p class="text-clay text-sm mb-6">Fill in your details and we'll get back to you within 24 hours.</p>
+        
+        <form id="quoteForm" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <input type="text" name="full_name" placeholder="Full Name" required class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none">
+                <input type="email" name="email" placeholder="Email Address" required class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none">
+            </div>
+            <input type="tel" name="phone" placeholder="Phone Number" required class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none">
+            <div class="grid grid-cols-2 gap-4">
+                <input type="text" name="destination_interest" placeholder="Destination Interest" class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none">
+                <input type="text" name="travel_dates" placeholder="Preferred Dates" class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <input type="number" name="guests" placeholder="No. of Guests" min="1" class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none">
+                <select name="budget_range" class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none text-clay">
+                    <option value="">Select Budget Range</option>
+                    <option value="budget">Budget Friendly</option>
+                    <option value="mid">Mid-Range</option>
+                    <option value="luxury">Luxury</option>
+                </select>
+            </div>
+            <textarea name="notes" placeholder="Special requests or notes..." rows="3" class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none"></textarea>
+            
+            <button type="submit" class="w-full bg-ochre hover:bg-ochre/90 text-acacia-espresso font-bold py-4 rounded-xl transition text-lg shadow-lg shadow-ochre/20">Submit Quote Request</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('quoteForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const response = await fetch('/api/quote/', {
+        method: 'POST',
+        body: formData,
+        headers: {'X-CSRFToken': '{{ csrf_token }}'}
+    });
+    if(response.ok) {
+        alert('Quote request submitted successfully! We will contact you shortly.');
+        Alpine.store('quoteModal') ? Alpine.store('quoteModal').showQuoteModal = false : (document.querySelector('[x-data]').__x.$data.showQuoteModal = false);
+        this.reset();
+    }
+});
+</script>

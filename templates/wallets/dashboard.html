@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <i data-lucide="wallet" class="w-16 h-16 text-ochre mx-auto mb-6"></i>
+    <h1 class="font-heading text-4xl font-bold text-acacia-espresso mb-4">Your Travel Wallet</h1>
+    <p class="text-clay mb-8">Manage your KQ Finest savings goals, view transaction history, and top up via M-Pesa.</p>
+    <button @click="showWalletModal = true" class="bg-acacia-green text-white font-bold px-8 py-3 rounded-xl hover:bg-acacia-green/90 transition">Open Wallet Simulator</button>
+</section>
+{% endblock %}

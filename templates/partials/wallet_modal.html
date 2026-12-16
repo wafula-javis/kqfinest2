@@ -1,0 +1,29 @@
+<div x-show="showWalletModal" x-cloak class="fixed inset-0 z-[60] flex items-center justify-center bg-acacia-espresso/80 backdrop-blur-sm p-4" x-transition.opacity>
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full relative shadow-2xl" @click.away="showWalletModal = false">
+        <button @click="showWalletModal = false" class="absolute top-4 right-4 text-clay hover:text-bark"><i data-lucide="x"></i></button>
+        <h3 class="font-heading text-2xl font-bold text-acacia-espresso mb-4">Your Travel Wallet</h3>
+        <div class="bg-acacia-espresso text-white p-6 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-ochre/20 rounded-full -mr-10 -mt-10"></div>
+            <p class="text-sm text-sand mb-1">Available Balance</p>
+            <p class="text-3xl font-bold font-heading mb-4">KES <span x-text="walletBalance.toLocaleString()"></span></p>
+            <p class="text-xs text-sand tracking-widest">ACCOUNT: KQF-8842</p>
+        </div>
+        <div class="mb-6">
+            <div class="flex justify-between text-sm mb-2">
+                <span class="text-clay font-medium">Goal: Maasai Mara Safari</span>
+                <span class="font-bold text-acacia-green">KES <span x-text="savingsGoal.toLocaleString()"></span></span>
+            </div>
+            <div class="w-full bg-sand rounded-full h-3">
+                <div class="bg-ochre h-3 rounded-full transition-all duration-700" :style="'width: ' + Math.min((walletBalance/savingsGoal)*100, 100) + '%'"></div>
+            </div>
+        </div>
+        <div class="flex gap-2 mb-4">
+            <input type="number" x-model="topUpAmount" placeholder="Amount (KES)" class="flex-1 border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-acacia-green outline-none font-bold text-bark">
+            <button @click="walletBalance += parseInt(topUpAmount) || 0; topUpAmount = 0" class="bg-acacia-green text-white px-6 py-3 rounded-lg font-bold hover:bg-acacia-green/90 transition">Top Up</button>
+        </div>
+        <div class="bg-savanna-parchment p-4 rounded-lg text-center">
+            <p class="text-xs text-clay font-medium">M-Pesa Paybill: <span class="text-acacia-espresso font-bold">522533</span></p>
+            <p class="text-xs text-clay font-medium">Account: <span class="text-acacia-espresso font-bold">KQFINEST</span></p>
+        </div>
+    </div>
+</div>

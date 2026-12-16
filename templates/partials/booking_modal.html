@@ -1,0 +1,65 @@
+<div x-show="showBookingModal" x-cloak class="fixed inset-0 z-[60] flex items-center justify-center bg-acacia-espresso/80 backdrop-blur-sm p-4" x-transition.opacity>
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl" @click.away="showBookingModal = false">
+        <button @click="showBookingModal = false" class="absolute top-4 right-4 bg-savanna-sand p-2 rounded-full hover:bg-sand transition"><i data-lucide="x" class="w-5 h-5 text-bark"></i></button>
+        
+        <div class="p-8">
+            <h3 class="font-heading text-2xl font-bold text-acacia-espresso mb-2" x-text="'Book: ' + selectedTour"></h3>
+            <p class="text-clay mb-6">Flexible payment options available including our Lipa Pole Pole installment plan.</p>
+            
+            <div x-data="{ travelers: 1, paymentType: 'full' }" class="space-y-6">
+                <div class="bg-savanna-parchment p-6 rounded-xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <label class="font-bold text-acacia-espresso">Number of Travelers</label>
+                        <div class="flex items-center gap-3 bg-white rounded-lg p-1 border border-sand">
+                            <button @click="if(travelers > 1) travelers--" class="w-8 h-8 flex items-center justify-center rounded bg-savanna-sand hover:bg-sand font-bold">-</button>
+                            <span class="font-bold w-6 text-center" x-text="travelers"></span>
+                            <button @click="travelers++" class="w-8 h-8 flex items-center justify-center rounded bg-savanna-sand hover:bg-sand font-bold">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <label class="flex items-center justify-between p-4 border-2 border-acacia-green bg-acacia-green/5 rounded-xl cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="payment" value="full" x-model="paymentType" class="accent-acacia-green w-5 h-5">
+                                <span class="font-bold text-acacia-espresso">Full Payment</span>
+                            </div>
+                            <span class="font-heading font-bold text-ochre" x-show="currency === 'KES'">KES <span x-text="(selectedTourPriceKES * travelers).toLocaleString()"></span></span>
+                            <span class="font-heading font-bold text-ochre" x-show="currency === 'USD'" x-cloak>$<span x-text="(selectedTourPriceUSD * travelers).toLocaleString()"></span></span>
+                        </label>
+                        
+                        <label class="flex items-center justify-between p-4 border border-sand rounded-xl cursor-pointer hover:border-ochre transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="payment" value="installment" x-model="paymentType" class="accent-ochre w-5 h-5">
+                                <div>
+                                    <span class="font-bold text-acacia-espresso block">Lipa Pole Pole (Installments)</span>
+                                    <span class="text-xs text-clay">30% Deposit + 3 monthly payments</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-clay block">Deposit Due:</span>
+                                <span class="font-heading font-bold text-acacia-green" x-show="currency === 'KES'">KES <span x-text="((selectedTourPriceKES * travelers) * 0.30).toLocaleString()"></span></span>
+                                <span class="font-heading font-bold text-acacia-green" x-show="currency === 'USD'" x-cloak>$<span x-text="((selectedTourPriceUSD * travelers) * 0.30).toLocaleString()"></span></span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-acacia-green hover:bg-acacia-green/90 text-white font-bold py-4 rounded-xl transition text-lg shadow-lg shadow-acacia-green/20" @click="alert('Booking Confirmed! Reference: #KQF-2026-' + Math.floor(Math.random()*9000+1000)); showBookingModal = false;">
+                    Confirm Booking Request
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Helper to pass data from Django to Alpine safely
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('bookingModal', () => ({
+            selectedTour: '',
+            selectedTourPriceKES: 0,
+            selectedTourPriceUSD: 0
+        }))
+    })
+    // Override the openBooking function in base.html to set these
+</script>

@@ -1,0 +1,45 @@
+<div x-show="showVoucherModal" x-cloak class="fixed inset-0 z-[60] flex items-center justify-center bg-acacia-espresso/80 backdrop-blur-sm p-4" x-transition.opacity>
+    <div class="bg-white rounded-2xl max-w-4xl w-full relative shadow-2xl overflow-hidden flex flex-col md:flex-row" @click.away="showVoucherModal = false">
+        <button @click="showVoucherModal = false" class="absolute top-4 right-4 z-10 bg-white/80 p-2 rounded-full hover:bg-sand transition"><i data-lucide="x" class="w-5 h-5 text-bark"></i></button>
+        
+        <!-- Live Preview Side -->
+        <div class="w-full md:w-1/2 bg-acacia-espresso p-8 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+            <div class="relative z-10 border-2 border-ochre/50 bg-white/5 backdrop-blur-md p-8 rounded-2xl text-center w-full max-w-sm shadow-2xl">
+                <i data-lucide="crown" class="w-10 h-10 text-ochre mx-auto mb-4"></i>
+                <h4 class="font-heading text-2xl font-bold text-white mb-1">KQ Finest</h4>
+                <p class="text-ochre text-sm font-bold tracking-widest uppercase mb-6">Gift Voucher</p>
+                <p class="text-sand text-sm mb-2">This certifies that</p>
+                <p class="font-heading text-xl font-bold text-white mb-4 italic" x-text="voucherRecipient || 'Recipient Name'"></p>
+                <p class="text-sand text-sm mb-2">has been gifted the sum of</p>
+                <p class="font-heading text-3xl font-bold text-ochre mb-4" x-text="'KES ' + (voucherAmount || '0').toLocaleString()"></p>
+                <p class="text-clay text-xs italic" x-text="voucherMessage || 'Your personalized message will appear here...'"></p>
+            </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="w-full md:w-1/2 p-8 bg-savanna-sand">
+            <h3 class="font-heading text-2xl font-bold text-acacia-espresso mb-2">Create a Gift Voucher</h3>
+            <p class="text-clay text-sm mb-6">Fill in the details below to generate a custom travel voucher.</p>
+            
+            <div class="space-y-4" x-data="{ voucherRecipient: '', voucherAmount: '', voucherMessage: '' }">
+                <div>
+                    <label class="block text-sm font-bold text-acacia-espresso mb-1">Recipient Name</label>
+                    <input type="text" x-model="voucherRecipient" class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-ochre outline-none bg-white" placeholder="e.g., Jane Doe">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-acacia-espresso mb-1">Amount (KES)</label>
+                    <input type="number" x-model="voucherAmount" class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-ochre outline-none bg-white" placeholder="e.g., 15000">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-acacia-espresso mb-1">Personal Message</label>
+                    <textarea x-model="voucherMessage" rows="3" class="w-full border border-sand rounded-lg px-4 py-3 focus:ring-2 focus:ring-ochre outline-none bg-white" placeholder="Wishing you an unforgettable adventure!"></textarea>
+                </div>
+                
+                <button @click="alert('Voucher code KQF-GIFT-' + Math.random().toString(36).substring(2, 8).toUpperCase() + ' generated and sent to recipient!'); showVoucherModal = false" class="w-full bg-ochre hover:bg-ochre/90 text-acacia-espresso font-bold py-4 rounded-xl transition text-lg shadow-lg shadow-ochre/20 mt-4">
+                    Generate & Send Voucher
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
